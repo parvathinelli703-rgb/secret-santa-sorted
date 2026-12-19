@@ -39,6 +39,15 @@ export function App() {
   const revealMatch = pathname.match(/^\/reveal\/([^/]+)\/?$/);
 
   const isParticipantRoute = Boolean(joinMatch || waitingMatch || revealMatch);
+  const isLandingRoute =
+    !dashboardMatch &&
+    !joinMatch &&
+    !waitingMatch &&
+    !revealMatch &&
+    pathname !== '/create' &&
+    pathname !== '/create/' &&
+    pathname !== '/dashboard' &&
+    pathname !== '/dashboard/';
 
   let screen: React.ReactNode;
   if (pathname === '/create' || pathname === '/create/') {
@@ -97,6 +106,7 @@ export function App() {
       onNavigate={navigate}
       onSignOut={handleSignOut}
       minimal={isParticipantRoute}
+      overlayHeader={isLandingRoute}
     >
       {screen}
     </Layout>

@@ -109,23 +109,67 @@
   animation: sss-fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Slow, gentle horizontal float for the landing sleigh scene */
-@keyframes sss-sleigh-float {
+/* Sleigh flies in from the left edge over 2.5s ease-out, then floats gently (~6s loop) */
+@keyframes sss-sleigh-fly-in {
   0% {
-    transform: translate(-18px, 3px);
+    opacity: 0;
+    transform: translate3d(-46vw, 28px, 0) rotate(-3deg);
   }
-  50% {
-    transform: translate(0px, -6px);
+  18% {
+    opacity: 1;
   }
   100% {
-    transform: translate(18px, 2px);
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg);
   }
 }
 
-.sleigh-float {
-  animation: sss-sleigh-float 14s ease-in-out infinite alternate;
-  transform-box: fill-box;
+@keyframes sss-sleigh-bob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(1.1deg);
+  }
+}
+
+@keyframes sss-sparkle-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.8);
+  }
+  25% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(34px) scale(0.2);
+  }
+}
+
+.sleigh-fly-in {
+  animation: sss-sleigh-fly-in 2.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+
+.sleigh-bob {
+  animation: sss-sleigh-bob 6s ease-in-out 2.5s infinite;
   will-change: transform;
+}
+
+.sparkle-drop {
+  animation: sss-sparkle-drop 4.2s ease-in infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.sparkle-drop-delay-1 {
+  animation-delay: 1.4s;
+}
+
+.sparkle-drop-delay-2 {
+  animation-delay: 2.7s;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -135,8 +179,13 @@
   .skeleton,
   .skeleton-light,
   .animate-fade-up,
-  .sleigh-float {
+  .sleigh-fly-in,
+  .sleigh-bob,
+  .sparkle-drop {
     animation: none;
+  }
+  .sparkle-drop {
+    opacity: 0.55;
   }
   html {
     scroll-behavior: auto;

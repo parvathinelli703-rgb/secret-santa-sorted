@@ -11,6 +11,7 @@ interface LayoutProps {
   session: OrganiserSession | null;
   onSignOut?: () => void;
   minimal?: boolean;
+  overlayHeader?: boolean;
 }
 
 export function Layout({
@@ -19,12 +20,22 @@ export function Layout({
   session,
   onSignOut,
   minimal = false,
+  overlayHeader = false,
 }: LayoutProps) {
   return (
     <div className="relative flex min-h-screen flex-col overflow-x-clip bg-evergreen text-cream">
-      <SnowfallCanvas />
+      {/* Snowfall floats gently over the twilight sky gradient without blocking clicks */}
+      <div className="pointer-events-none fixed inset-0 z-[5]">
+        <SnowfallCanvas />
+      </div>
 
-      <header className="relative z-10 border-b border-cream/10">
+      <header
+        className={
+          overlayHeader
+            ? 'absolute inset-x-0 top-0 z-20 border-b border-cream/10'
+            : 'relative z-20 border-b border-cream/10'
+        }
+      >
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5 sm:px-8">
           <button
             type="button"
