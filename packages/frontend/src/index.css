@@ -112,18 +112,19 @@
 /* Slow, gentle horizontal float for the landing sleigh scene */
 @keyframes sss-sleigh-float {
   0% {
-    transform: translate3d(-16px, 2px, 0);
+    transform: translate(-18px, 3px);
   }
   50% {
-    transform: translate3d(0px, -4px, 0);
+    transform: translate(0px, -6px);
   }
   100% {
-    transform: translate3d(16px, 1px, 0);
+    transform: translate(18px, 2px);
   }
 }
 
 .sleigh-float {
-  animation: sss-sleigh-float 16s ease-in-out infinite alternate;
+  animation: sss-sleigh-float 14s ease-in-out infinite alternate;
+  transform-box: fill-box;
   will-change: transform;
 }
 

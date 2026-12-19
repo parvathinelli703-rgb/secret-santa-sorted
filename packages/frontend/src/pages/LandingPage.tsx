@@ -145,9 +145,9 @@ export function LandingPage({ onNavigate }: { onNavigate: (path: string) => void
       </section>
 
       {/* HERO TWILIGHT SLEIGH PANORAMA */}
-      <div className="mt-12 overflow-hidden rounded-3xl border border-gold/25 shadow-editorial sm:mt-16">
+      <section className="mt-10 w-full sm:mt-14" aria-label="Winter twilight illustration">
         <SantaSleighScene />
-      </div>
+      </section>
 
       {/* THREE STEPS */}
       <section className="mt-20 border-t border-cream/12 pt-16 sm:mt-24">
