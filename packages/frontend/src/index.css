@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    background-color: #0f2a22;
+    color: #f6f1e7;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: 'Fraunces', Georgia, serif;
+    font-variation-settings: 'SOFT' 35, 'WONK' 0;
+  }
+
+  :focus-visible {
+    outline: 2px solid #c8a24a;
+    outline-offset: 2px;
+  }
+}
+
+/* Tactile 3D gift-card flip */
+.flip-stage {
+  perspective: 1400px;
+}
+
+.flip-card {
+  position: relative;
+  width: 100%;
+  min-height: 410px;
+  transform-style: preserve-3d;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flip-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-back {
+  transform: rotateY(180deg);
+}
+
+/* Subtle editorial foil border grain */
+.foil-frame {
+  background-image: radial-gradient(
+      circle at 12% 10%,
+      rgba(200, 162, 74, 0.14),
+      transparent 40%
+    ),
+    radial-gradient(circle at 88% 90%, rgba(123, 39, 58, 0.12), transparent 42%);
+}
+
+/* Skeleton shimmer */
+@keyframes sss-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(246, 241, 231, 0.08) 25%,
+    rgba(246, 241, 231, 0.16) 50%,
+    rgba(246, 241, 231, 0.08) 75%
+  );
+  background-size: 200% 100%;
+  animation: sss-shimmer 1.6s ease-in-out infinite;
+}
+
+.skeleton-light {
+  background: linear-gradient(
+    90deg,
+    rgba(15, 42, 34, 0.07) 25%,
+    rgba(15, 42, 34, 0.13) 50%,
+    rgba(15, 42, 34, 0.07) 75%
+  );
+  background-size: 200% 100%;
+  animation: sss-shimmer 1.6s ease-in-out infinite;
+}
+
+@keyframes sss-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: sss-fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-card {
+    transition: none;
+  }
+  .skeleton,
+  .skeleton-light,
+  .animate-fade-up {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
