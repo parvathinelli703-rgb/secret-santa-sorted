@@ -15,6 +15,7 @@ import type { OrganiserSession } from '../lib/auth';
 import { formatExchangeDate, formatInr, formatShortDate, inviteUrlFor } from '../lib/format';
 import { DashboardSkeleton } from '../components/Skeleton';
 import { Badge, Button, CopyButton, ErrorBanner } from '../components/ui';
+import { GiftStack } from '../components/illustrations';
 import { OrganiserAuthPanel } from './OrganiserAuthPanel';
 
 export function DashboardPage({
@@ -165,6 +166,7 @@ export function DashboardPage({
         <DashboardSkeleton />
       ) : groups.length === 0 ? (
         <div className="mx-auto max-w-xl rounded-3xl border border-cream/15 bg-evergreen-soft/75 p-10 text-center">
+          <GiftStack className="mx-auto mb-4 h-28 w-32" />
           <p className="font-display text-3xl font-medium text-cream">No exchanges yet</p>
           <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-cream/75">
             Create your first winter gift exchange to get an invite link and start gathering
@@ -296,6 +298,7 @@ export function DashboardPage({
 
               {detail.participants.length === 0 ? (
                 <div className="rounded-2xl border border-dashed border-evergreen/20 bg-cream-soft/70 p-10 text-center">
+                  <GiftStack className="mx-auto mb-3 h-24 w-28" />
                   <p className="font-display text-xl text-evergreen">Waiting for guests</p>
                   <p className="mx-auto mt-2 max-w-xs text-xs leading-relaxed text-evergreen/70">
                     Share the invite link so people can enter their name and private wishlist.

@@ -5,6 +5,7 @@ import { api } from '../lib/api';
 import { formatExchangeDate, formatInr, waitingUrlFor } from '../lib/format';
 import { CardPageSkeleton } from '../components/Skeleton';
 import { Badge, Button, CopyButton, ErrorBanner } from '../components/ui';
+import { SantaHat, Snowman } from '../components/illustrations';
 
 export function JoinPage({
   inviteCode,
@@ -105,12 +106,13 @@ export function JoinPage({
     return (
       <div className="mx-auto max-w-xl px-5 py-12 sm:py-20">
         <div className="foil-frame animate-fade-up space-y-6 rounded-3xl border border-gold/45 bg-cream p-8 text-center text-evergreen shadow-editorial sm:p-10">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-evergreen text-gold">
-            <Check className="h-7 w-7" aria-hidden="true" />
+          <div className="mx-auto flex flex-col items-center gap-2">
+            <Snowman className="h-16 w-16" />
           </div>
 
           <div className="space-y-2">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-deep">
+            <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-gold-deep">
+              <Check className="h-3.5 w-3.5" aria-hidden="true" />
               You&apos;re in, {joined.name}
             </p>
             <h1 className="font-display text-3xl font-medium tracking-tight text-evergreen sm:text-4xl">
@@ -154,6 +156,7 @@ export function JoinPage({
 
         <div className="relative z-10 space-y-6">
           <div className="space-y-3 text-center">
+            <SantaHat className="mx-auto h-12 w-12" />
             <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-deep">
               You&apos;re invited
             </p>

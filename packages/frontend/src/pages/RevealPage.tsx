@@ -7,6 +7,7 @@ import { ConfettiBurst } from '../components/ConfettiBurst';
 import { GiftCardFlip } from '../components/GiftCardFlip';
 import { CardPageSkeleton } from '../components/Skeleton';
 import { Button, ErrorBanner } from '../components/ui';
+import { GiftStack } from '../components/illustrations';
 
 export function RevealPage({
   token,
@@ -191,14 +192,21 @@ export function RevealPage({
           </Button>
         </div>
       ) : (
-        <GiftCardFlip
-          groupName={state.group.name}
-          budgetInr={state.group.budgetInr}
-          flipped={flipped}
-          loading={revealing}
-          recipient={recipient}
-          onFlip={handleFlip}
-        />
+        <div className="relative mx-auto w-full max-w-2xl py-4">
+          {/* Decorative stacked gifts nestled behind the flip card */}
+          <GiftStack className="pointer-events-none absolute -bottom-10 -left-6 z-0 h-36 w-40 opacity-35 sm:-left-12 sm:h-48 sm:w-52 sm:opacity-45" />
+          <GiftStack className="pointer-events-none absolute -bottom-10 -right-6 z-0 hidden h-36 w-40 -scale-x-100 opacity-30 sm:-right-12 sm:block sm:h-44 sm:w-48 sm:opacity-40" />
+          <div className="relative z-10">
+            <GiftCardFlip
+              groupName={state.group.name}
+              budgetInr={state.group.budgetInr}
+              flipped={flipped}
+              loading={revealing}
+              recipient={recipient}
+              onFlip={handleFlip}
+            />
+          </div>
+        </div>
       )}
 
       {/* Keep own wishlist fresh for whoever drew this caller */}

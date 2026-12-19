@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { LogOut } from 'lucide-react';
 import { SnowfallCanvas } from './SnowfallCanvas';
 import { StarSealMark } from './ui';
+import { PineTreeRow } from './illustrations';
 import type { OrganiserSession } from '../lib/auth';
 
 interface LayoutProps {
@@ -91,12 +92,15 @@ export function Layout({
 
       <main className="relative z-10 flex-1">{children}</main>
 
-      <footer className="relative z-10 border-t border-cream/10">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-3 px-5 py-8 text-xs text-cream/60 sm:flex-row sm:items-center sm:px-8">
-          <p>
-            Secret Santa, Sorted · Single-cycle draws with zero peeking — not even the organiser.
-          </p>
-          <p className="text-cream/50">Built on AWS Lambda, DynamoDB, Cognito &amp; Amplify</p>
+      <footer className="relative z-10 mt-6">
+        <PineTreeRow />
+        <div className="bg-evergreen-ink">
+          <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-3 px-5 py-7 text-xs text-cream/65 sm:flex-row sm:items-center sm:px-8">
+            <p>
+              Secret Santa, Sorted · Single-cycle draws with zero peeking — not even the organiser.
+            </p>
+            <p className="text-cream/50">Built on AWS Lambda, DynamoDB, Cognito &amp; Amplify</p>
+          </div>
         </div>
       </footer>
     </div>

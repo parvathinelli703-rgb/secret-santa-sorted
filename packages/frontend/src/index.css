@@ -109,13 +109,32 @@
   animation: sss-fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* Slow, gentle horizontal float for the landing sleigh scene */
+@keyframes sss-sleigh-float {
+  0% {
+    transform: translate3d(-16px, 2px, 0);
+  }
+  50% {
+    transform: translate3d(0px, -4px, 0);
+  }
+  100% {
+    transform: translate3d(16px, 1px, 0);
+  }
+}
+
+.sleigh-float {
+  animation: sss-sleigh-float 16s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .flip-card {
     transition: none;
   }
   .skeleton,
   .skeleton-light,
-  .animate-fade-up {
+  .animate-fade-up,
+  .sleigh-float {
     animation: none;
   }
   html {

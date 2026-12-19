@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowRight, KeyRound, Lock, RefreshCw, Sparkles } from 'lucide-react';
 import { Button, ErrorBanner } from '../components/ui';
+import { SantaSleighScene } from '../components/illustrations';
 
 export function LandingPage({ onNavigate }: { onNavigate: (path: string) => void }) {
   const [inviteInput, setInviteInput] = useState('');
@@ -143,8 +144,13 @@ export function LandingPage({ onNavigate }: { onNavigate: (path: string) => void
         </div>
       </section>
 
+      {/* HERO TWILIGHT SLEIGH PANORAMA */}
+      <div className="mt-12 overflow-hidden rounded-3xl border border-gold/25 shadow-editorial sm:mt-16">
+        <SantaSleighScene />
+      </div>
+
       {/* THREE STEPS */}
-      <section className="mt-24 border-t border-cream/12 pt-16 sm:mt-28">
+      <section className="mt-20 border-t border-cream/12 pt-16 sm:mt-24">
         <div className="mb-12 max-w-xl space-y-3">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
             How it works

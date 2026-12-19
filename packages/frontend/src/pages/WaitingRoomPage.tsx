@@ -5,6 +5,7 @@ import { api } from '../lib/api';
 import { daysUntil, formatExchangeDate, formatInr, waitingUrlFor } from '../lib/format';
 import { CardPageSkeleton } from '../components/Skeleton';
 import { Badge, Button, CopyButton, ErrorBanner } from '../components/ui';
+import { GiftStack } from '../components/illustrations';
 
 export function WaitingRoomPage({
   token,
@@ -146,13 +147,16 @@ export function WaitingRoomPage({
             </Button>
           </div>
         ) : (
-          <div className="mt-7 flex items-center gap-4 rounded-2xl border border-evergreen/12 bg-cream-soft p-5">
-            <Clock className="h-5 w-5 shrink-0 text-gold-deep" aria-hidden="true" />
-            <p className="text-xs leading-relaxed text-evergreen/80 sm:text-sm">
-              <strong>{state.group.participantCount}</strong>{' '}
-              {state.group.participantCount === 1 ? 'person has' : 'people have'} joined so far.
-              Once your organiser runs the draw, this room will unlock your sealed reveal card.
-            </p>
+          <div className="mt-7 flex flex-col items-center gap-4 rounded-2xl border border-evergreen/12 bg-cream-soft p-5 text-center sm:flex-row sm:text-left">
+            <GiftStack className="h-24 w-28 shrink-0" />
+            <div className="flex items-start gap-3">
+              <Clock className="mt-0.5 hidden h-5 w-5 shrink-0 text-gold-deep sm:block" aria-hidden="true" />
+              <p className="text-xs leading-relaxed text-evergreen/80 sm:text-sm">
+                <strong>{state.group.participantCount}</strong>{' '}
+                {state.group.participantCount === 1 ? 'person has' : 'people have'} joined so far.
+                Once your organiser runs the draw, this room will unlock your sealed reveal card.
+              </p>
+            </div>
           </div>
         )}
 

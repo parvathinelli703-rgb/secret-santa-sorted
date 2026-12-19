@@ -5,6 +5,7 @@ import { api } from '../lib/api';
 import type { OrganiserSession } from '../lib/auth';
 import { defaultExchangeDate, formatExchangeDate, formatInr, inviteUrlFor } from '../lib/format';
 import { Button, CopyButton, ErrorBanner } from '../components/ui';
+import { Snowman } from '../components/illustrations';
 import { OrganiserAuthPanel } from './OrganiserAuthPanel';
 
 const BUDGET_PRESETS = [500, 1000, 1500, 2500];
@@ -98,12 +99,11 @@ export function CreateGroupWizard({
     return (
       <div className="mx-auto max-w-xl px-5 py-14 sm:py-20">
         <div className="foil-frame animate-fade-up space-y-7 rounded-3xl border border-gold/45 bg-cream p-8 text-center text-evergreen shadow-editorial sm:p-10">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-evergreen text-gold">
-            <Check className="h-7 w-7" aria-hidden="true" />
-          </div>
+          <Snowman className="mx-auto h-16 w-16" />
 
           <div className="space-y-2">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-deep">
+            <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-gold-deep">
+              <Check className="h-3.5 w-3.5" aria-hidden="true" />
               Exchange ready
             </p>
             <h1 className="font-display text-3xl font-medium tracking-tight text-evergreen sm:text-4xl">
