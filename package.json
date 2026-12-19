@@ -1,0 +1,24 @@
+{
+  "name": "secret-santa-sorted",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Secret Santa, Sorted — privacy-first festive gift exchange built on AWS",
+  "workspaces": [
+    "packages/shared",
+    "packages/backend",
+    "packages/frontend"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace=@sss/shared && npm run build --workspace=@sss/backend && npm run build --workspace=@sss/frontend",
+    "build:shared": "npm run build --workspace=@sss/shared",
+    "build:backend": "npm run build --workspace=@sss/backend",
+    "build:frontend": "npm run build --workspace=@sss/frontend",
+    "test": "npm run test --workspace=@sss/shared",
+    "typecheck": "npm run typecheck --workspace=@sss/shared && npm run typecheck --workspace=@sss/backend && npm run typecheck --workspace=@sss/frontend",
+    "dev:api": "npm run dev --workspace=@sss/backend",
+    "dev:web": "npm run dev --workspace=@sss/frontend"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
