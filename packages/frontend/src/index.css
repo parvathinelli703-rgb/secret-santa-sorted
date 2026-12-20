@@ -149,6 +149,12 @@
 }
 
 /* Santa sleigh hero animations */
+.d-stk {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
 .sleigh-fly-in {
   animation: sss-sleigh-fly-in 2.5s cubic-bezier(0.16, 1, 0.3, 1) both;
   will-change: transform, opacity;

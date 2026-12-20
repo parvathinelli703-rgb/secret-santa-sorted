@@ -51,12 +51,19 @@ export function LandingPage({ onNavigate }: { onNavigate: (path: string) => void
           preserveAspectRatio="xMidYMid slice"
           className="pointer-events-none absolute inset-0 h-full w-full select-none"
         >
-          {/* Crescent moon positioned upper-right, never covered by text or sleigh */}
-          <circle cx="1185" cy="170" r="92" fill="#F6F1E7" fillOpacity="0.1" />
+          <defs>
+            <radialGradient id="hero-moon-glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="#F6F1E7" stopOpacity="0.28" />
+              <stop offset="45%" stopColor="#F6F1E7" stopOpacity="0.09" />
+              <stop offset="100%" stopColor="#F6F1E7" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+          {/* Softly glowing crescent moon positioned upper-right, never covered by text or sleigh */}
+          <circle cx="1180" cy="186" r="138" fill="url(#hero-moon-glow)" />
           <path
-            d="M1196 122a44 44 0 1 0 26 77 36 36 0 0 1-26-77Z"
+            d="M1191 138a44 44 0 1 0 26 77 36 36 0 0 1-26-77Z"
             fill="#F6F1E7"
-            fillOpacity="0.94"
+            fillOpacity="0.95"
           />
 
           {/* Pinpoint stars */}
@@ -87,9 +94,9 @@ export function LandingPage({ onNavigate }: { onNavigate: (path: string) => void
         </svg>
 
         {/* Main hero composition: on mobile scene on top & text below; on desktop text left & large scene right (>=55% width) */}
-        <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col items-center gap-6 px-5 sm:px-8 lg:flex-row lg:items-center lg:gap-6 lg:px-12">
+        <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col items-center gap-6 px-5 sm:px-8 lg:flex-row lg:items-center lg:gap-4 lg:px-10">
           {/* LEFT on desktop (order-2 on mobile): Headline, CTAs, Invite-code input */}
-          <div className="order-2 w-full max-w-xl animate-fade-up space-y-5 lg:order-1 lg:w-[36%] lg:max-w-[490px] lg:shrink-0 lg:space-y-6">
+          <div className="order-2 w-full max-w-xl animate-fade-up space-y-5 lg:order-1 lg:w-[36%] lg:max-w-[495px] lg:shrink-0 lg:space-y-6">
             <div className="inline-flex items-center gap-2 rounded-full border border-gold/45 bg-evergreen/65 px-3.5 py-1.5 text-[11px] font-medium text-gold-soft backdrop-blur-sm sm:text-xs">
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Winter 2026 Edition · Privacy-first gift exchange</span>

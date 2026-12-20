@@ -40,33 +40,33 @@ export function Layout({
         <div className="pointer-events-none absolute inset-x-0 top-0 z-0 overflow-hidden">
           <StringLights />
         </div>
-        <div className="relative z-10 mx-auto flex max-w-6xl items-center justify-between px-5 pb-4 pt-6 sm:px-8 sm:pb-5 sm:pt-7">
+        <div className="relative z-10 mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 pb-4 pt-6 sm:px-8 sm:pb-5 sm:pt-7">
           <button
             type="button"
             onClick={() => onNavigate('/')}
-            className="group flex items-center gap-3 text-left"
+            className="group flex shrink-0 items-center gap-1.5 text-left sm:gap-3"
           >
-            <StarSealMark className="h-8 w-8 shrink-0 transition-transform duration-300 group-hover:rotate-12" />
-            <span className="font-display text-lg font-medium tracking-tight text-cream sm:text-xl">
+            <StarSealMark className="h-6 w-6 shrink-0 transition-transform duration-300 group-hover:rotate-12 sm:h-8 sm:w-8" />
+            <span className="whitespace-nowrap font-display text-[13.5px] font-medium tracking-tight text-cream sm:text-xl">
               Secret Santa, <em className="italic text-gold">Sorted</em>
             </span>
           </button>
 
           {!minimal && (
-            <nav className="flex items-center gap-2 sm:gap-4" aria-label="Primary">
+            <nav className="flex shrink-0 items-center gap-1 sm:gap-4" aria-label="Primary">
               {session ? (
                 <>
                   <button
                     type="button"
                     onClick={() => onNavigate('/dashboard')}
-                    className="rounded-full px-3 py-2 text-xs font-medium text-cream/85 transition hover:text-gold sm:px-4 sm:text-sm"
+                    className="whitespace-nowrap rounded-full px-2 py-1 text-[11px] font-medium text-cream/85 transition hover:text-gold sm:px-4 sm:py-2 sm:text-sm"
                   >
                     Dashboard
                   </button>
                   <button
                     type="button"
                     onClick={() => onNavigate('/create')}
-                    className="hidden rounded-full border border-gold/50 px-4 py-2 text-sm font-medium text-gold transition hover:bg-gold hover:text-evergreen sm:inline-flex"
+                    className="hidden whitespace-nowrap rounded-full border border-gold/50 px-4 py-2 text-sm font-medium text-gold transition hover:bg-gold hover:text-evergreen sm:inline-flex"
                   >
                     New exchange
                   </button>
@@ -76,7 +76,7 @@ export function Layout({
                       onClick={onSignOut}
                       aria-label="Sign out"
                       title="Sign out"
-                      className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-cream/15 text-cream/75 transition hover:border-cream/40 hover:text-cream"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-cream/15 text-cream/75 transition hover:border-cream/40 hover:text-cream sm:h-9 sm:w-9"
                     >
                       <LogOut className="h-4 w-4" aria-hidden="true" />
                     </button>
@@ -87,14 +87,14 @@ export function Layout({
                   <button
                     type="button"
                     onClick={() => onNavigate('/dashboard')}
-                    className="rounded-full px-3 py-2 text-xs font-medium text-cream/80 transition hover:text-gold sm:px-4 sm:text-sm"
+                    className="whitespace-nowrap rounded-full px-2 py-1 text-[11px] font-medium text-cream/80 transition hover:text-gold sm:px-4 sm:py-2 sm:text-sm"
                   >
                     Host sign in
                   </button>
                   <button
                     type="button"
                     onClick={() => onNavigate('/create')}
-                    className="rounded-full bg-gold px-4 py-2 text-xs font-medium text-evergreen transition hover:bg-gold-soft sm:px-5 sm:text-sm"
+                    className="whitespace-nowrap rounded-full bg-gold px-2.5 py-1.5 text-[11px] font-medium text-evergreen transition hover:bg-gold-soft sm:px-5 sm:py-2 sm:text-sm"
                   >
                     Start exchange
                   </button>
