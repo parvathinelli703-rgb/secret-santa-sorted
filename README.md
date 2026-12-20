@@ -1,3 +1,5 @@
+**Live demo:** https://secret-santa-sorted-cfv2fq.amplify.app
+
 # Secret Santa, Sorted
 
 A calm, privacy-first winter gift-exchange web app built for a 2-day hackathon and deployed on AWS.
