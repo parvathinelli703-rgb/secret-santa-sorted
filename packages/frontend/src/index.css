@@ -148,6 +148,7 @@
   }
 }
 
+/* Santa sleigh hero animations */
 .sleigh-fly-in {
   animation: sss-sleigh-fly-in 2.5s cubic-bezier(0.16, 1, 0.3, 1) both;
   will-change: transform, opacity;
@@ -156,6 +157,114 @@
 .sleigh-bob {
   animation: sss-sleigh-bob 6s ease-in-out 2.5s infinite;
   will-change: transform;
+}
+
+@keyframes sss-santa-wave {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+}
+
+.santa-wave-arm {
+  transform-origin: 74px 94px;
+  animation: sss-santa-wave 2.2s ease-in-out infinite;
+}
+
+/* Reindeer subtle gallop (0.8s alternating legs) + gentle bob */
+@keyframes sss-deer-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes sss-leg-swing-a {
+  0%,
+  100% {
+    transform: rotate(-7deg);
+  }
+  50% {
+    transform: rotate(7deg);
+  }
+}
+
+@keyframes sss-leg-swing-b {
+  0%,
+  100% {
+    transform: rotate(7deg);
+  }
+  50% {
+    transform: rotate(-7deg);
+  }
+}
+
+.reindeer-bob {
+  animation: sss-deer-bob 0.8s ease-in-out infinite;
+}
+
+.reindeer-leg-front-near {
+  transform-origin: 64px 52px;
+  animation: sss-leg-swing-a 0.8s ease-in-out infinite;
+}
+
+.reindeer-leg-front-far {
+  transform-origin: 60px 52px;
+  animation: sss-leg-swing-b 0.8s ease-in-out infinite;
+}
+
+.reindeer-leg-back-near {
+  transform-origin: 29px 50px;
+  animation: sss-leg-swing-b 0.8s ease-in-out infinite;
+}
+
+.reindeer-leg-back-far {
+  transform-origin: 33px 50px;
+  animation: sss-leg-swing-a 0.8s ease-in-out infinite;
+}
+
+@keyframes sss-rudolph-pulse {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.16);
+  }
+}
+
+.rudolph-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sss-rudolph-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes sss-breath-puff {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.8);
+  }
+  30% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(12px, -4px) scale(1.22);
+  }
+}
+
+.breath-puff {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: sss-breath-puff 2.8s ease-out infinite;
 }
 
 .sparkle-drop {
@@ -172,8 +281,57 @@
   animation-delay: 2.7s;
 }
 
+/* Warm Christmas fairy lights gentle twinkle */
+@keyframes sss-light-twinkle {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.festive-bulb {
+  animation: sss-light-twinkle 3.2s ease-in-out infinite;
+}
+
+.festive-bulb-delay-1 {
+  animation-delay: 0.9s;
+}
+
+.festive-bulb-delay-2 {
+  animation-delay: 1.8s;
+}
+
+/* Reveal card ribbon unwrap fade/slide */
+.ribbon-unwrap-band {
+  transition:
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.45s ease;
+}
+
+.flip-card.is-flipped .ribbon-unwrap-band-x {
+  transform: scaleX(0.15);
+  opacity: 0;
+}
+
+.flip-card.is-flipped .ribbon-unwrap-band-y {
+  transform: scaleY(0.15);
+  opacity: 0;
+}
+
+/* Subtle corner ribbon ornament on stationery cards */
+.card-ornament {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  box-shadow: 0 20px 48px -22px rgba(10, 30, 24, 0.42);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .flip-card {
+  .flip-card,
+  .ribbon-unwrap-band {
     transition: none;
   }
   .skeleton,
@@ -181,11 +339,29 @@
   .animate-fade-up,
   .sleigh-fly-in,
   .sleigh-bob,
-  .sparkle-drop {
+  .santa-wave-arm,
+  .reindeer-bob,
+  .reindeer-leg-front-near,
+  .reindeer-leg-front-far,
+  .reindeer-leg-back-near,
+  .reindeer-leg-back-far,
+  .rudolph-glow,
+  .breath-puff,
+  .sparkle-drop,
+  .festive-bulb {
     animation: none;
   }
   .sparkle-drop {
     opacity: 0.55;
+  }
+  .breath-puff {
+    opacity: 0.4;
+  }
+  .rudolph-glow {
+    opacity: 0.9;
+  }
+  .festive-bulb {
+    opacity: 0.95;
   }
   html {
     scroll-behavior: auto;

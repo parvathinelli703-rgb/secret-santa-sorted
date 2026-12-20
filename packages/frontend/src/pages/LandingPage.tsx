@@ -26,10 +26,10 @@ export function LandingPage({ onNavigate }: { onNavigate: (path: string) => void
       {/* FULL-VIEWPORT TWILIGHT HERO (above the fold, no scrolling needed)   */}
       {/* =================================================================== */}
       <section
-        className="relative flex min-h-[100svh] w-full flex-col justify-center overflow-x-clip overflow-y-hidden pb-14 pt-20 sm:pb-20 sm:pt-24"
+        className="relative flex min-h-[100svh] w-full flex-col justify-center overflow-x-clip overflow-y-hidden pb-16 pt-24 sm:pb-20 sm:pt-28"
         style={{
           background:
-            'linear-gradient(180deg, #0F2A22 0%, #14372E 42%, #204F43 72%, #316A5C 91%, #3F7867 100%)',
+            'linear-gradient(180deg, #0F2A22 0%, #133B34 38%, #1C5148 68%, #286459 88%, #347266 100%)',
         }}
       >
         {/* Warm horizon glow behind the sleigh & crescent moon */}
@@ -86,10 +86,10 @@ export function LandingPage({ onNavigate }: { onNavigate: (path: string) => void
           </g>
         </svg>
 
-        {/* Main hero composition: on mobile scene on top & text below; on desktop text left & large scene right */}
-        <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col items-center gap-6 px-5 sm:px-8 lg:flex-row lg:items-center lg:gap-4 lg:px-12">
+        {/* Main hero composition: on mobile scene on top & text below; on desktop text left & large scene right (>=55% width) */}
+        <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col items-center gap-6 px-5 sm:px-8 lg:flex-row lg:items-center lg:gap-6 lg:px-12">
           {/* LEFT on desktop (order-2 on mobile): Headline, CTAs, Invite-code input */}
-          <div className="order-2 w-full max-w-xl animate-fade-up space-y-5 lg:order-1 lg:w-[37%] lg:shrink-0 lg:space-y-6">
+          <div className="order-2 w-full max-w-xl animate-fade-up space-y-5 lg:order-1 lg:w-[36%] lg:max-w-[490px] lg:shrink-0 lg:space-y-6">
             <div className="inline-flex items-center gap-2 rounded-full border border-gold/45 bg-evergreen/65 px-3.5 py-1.5 text-[11px] font-medium text-gold-soft backdrop-blur-sm sm:text-xs">
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Winter 2026 Edition · Privacy-first gift exchange</span>
@@ -157,32 +157,40 @@ export function LandingPage({ onNavigate }: { onNavigate: (path: string) => void
             </form>
           </div>
 
-          {/* RIGHT on desktop (order-1 on mobile): Large animated Santa-on-sleigh visual (~58% of 1440px viewport) */}
-          <div className="order-1 w-full lg:order-2 lg:min-w-0 lg:flex-1">
-            <SantaSleighScene className="mx-auto w-full" />
+          {/* RIGHT on desktop (order-1 on mobile): Large animated Santa-on-sleigh visual (~60%+ of desktop viewport) */}
+          <div className="order-1 w-full lg:order-2 lg:min-w-0 lg:flex-1 lg:w-[60%]">
+            <SantaSleighScene className="mx-auto w-full max-w-[920px]" />
           </div>
         </div>
 
-        {/* Layered pine ridge silhouettes anchoring the horizon into #0F2A22 */}
+        {/* Soft snow ground & layered pine ridge silhouettes anchoring the horizon */}
         <svg
-          viewBox="0 0 1440 130"
+          viewBox="0 0 1440 148"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           aria-hidden="true"
           preserveAspectRatio="xMidYMax slice"
           className="pointer-events-none absolute inset-x-0 bottom-0 h-20 w-full select-none sm:h-28"
         >
-          {/* Soft distant ridge */}
+          {/* Soft distant twilight snow hill */}
           <path
-            d="M0 78Q220 42 460 66T960 56T1440 72V130H0V78Z"
-            fill="#1D4A3E"
-            fillOpacity="0.88"
+            d="M0 90 Q240 50 510 78 T1040 66 T1440 84 V148 H0 V90 Z"
+            fill="#1B4A41"
+            fillOpacity="0.9"
           />
-          {/* Mid-ground dark pines */}
-          <g fill="#123128" fillOpacity="0.92">
-            {[60, 180, 310, 460, 620, 770, 930, 1080, 1230, 1368].map((x, i) => {
-              const h = i % 3 === 0 ? 74 : i % 2 === 0 ? 58 : 48;
-              const y = 130 - h;
+          {/* Subtle snow rim along distant hill */}
+          <path
+            d="M0 90 Q240 50 510 78 T1040 66 T1440 84"
+            stroke="#F6F1E7"
+            strokeOpacity="0.22"
+            strokeWidth="2.5"
+            fill="none"
+          />
+          {/* Mid-ground layered pine silhouettes */}
+          <g fill="#123128" fillOpacity="0.94">
+            {[56, 174, 308, 456, 616, 768, 928, 1076, 1226, 1368].map((x, i) => {
+              const h = i % 3 === 0 ? 78 : i % 2 === 0 ? 60 : 50;
+              const y = 148 - h;
               return (
                 <path
                   key={x}
@@ -192,9 +200,21 @@ export function LandingPage({ onNavigate }: { onNavigate: (path: string) => void
               );
             })}
           </g>
-          {/* Seamless foreground ridge blending directly into page bg #0F2A22 */}
+          {/* Soft frosted snow ground drift blending smoothly into evergreen footer */}
           <path
-            d="M0 130V96Q240 78 520 94T1040 88T1440 98V130H0Z"
+            d="M0 116 Q210 92 460 112 T960 104 T1440 114 V148 H0 Z"
+            fill="#EFE8DA"
+            fillOpacity="0.16"
+          />
+          <path
+            d="M0 148 V116 Q210 92 460 112 T960 104 T1440 114"
+            stroke="#F6F1E7"
+            strokeOpacity="0.34"
+            strokeWidth="2"
+            fill="none"
+          />
+          <path
+            d="M0 148 V124 Q260 106 540 122 T1060 116 T1440 124 V148 H0 Z"
             fill="#0F2A22"
           />
         </svg>
