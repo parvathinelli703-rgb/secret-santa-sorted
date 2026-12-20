@@ -8,7 +8,8 @@
     "build": "tsc -p tsconfig.json --noEmit && vite build",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "preview": "vite preview",
-    "prebuild": "npm --prefix ../.. run build:shared"
+    "prebuild": "npm --prefix ../.. run build:shared",
+    "postbuild": "node scripts/copy-404.cjs"
   },
   "dependencies": {
     "@sss/shared": "*",
