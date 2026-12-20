@@ -6,8 +6,8 @@ import { formatExchangeDate, formatInr } from '../lib/format';
 import { ConfettiBurst } from '../components/ConfettiBurst';
 import { GiftCardFlip } from '../components/GiftCardFlip';
 import { CardPageSkeleton } from '../components/Skeleton';
-import { Button, ErrorBanner } from '../components/ui';
-import { GiftStack } from '../components/illustrations';
+import { CardRibbonCorner, Button, ErrorBanner } from '../components/ui';
+import { GiftStack, PeekingSanta, Snowman } from '../components/illustrations';
 
 export function RevealPage({
   token,
@@ -106,7 +106,8 @@ export function RevealPage({
   if (error && !state) {
     return (
       <div className="mx-auto max-w-lg px-5 py-16 text-center">
-        <div className="rounded-3xl border border-cream/15 bg-evergreen-soft/80 p-10">
+        <div className="card-ornament rounded-[22px] border border-gold/30 bg-evergreen-soft/85 p-10">
+          <Snowman className="mx-auto mb-3 h-16 w-16" />
           <h1 className="font-display text-3xl font-medium text-cream">Link not recognised</h1>
           <p className="mt-3 text-sm text-cream/75">{error}</p>
           <Button className="mt-7" variant="outline-light" onClick={() => onNavigate('/')}>
@@ -177,7 +178,8 @@ export function RevealPage({
           you need help.
         </div>
       ) : state.group.status !== 'DRAWN' ? (
-        <div className="mx-auto max-w-lg rounded-3xl border border-cream/15 bg-evergreen-soft p-8 text-center">
+        <div className="card-ornament mx-auto max-w-lg rounded-[22px] border border-gold/30 bg-evergreen-soft p-8 text-center">
+          <GiftStack className="mx-auto mb-3 h-24 w-28" />
           <p className="font-display text-2xl text-cream">Not quite yet</p>
           <p className="mt-2 text-sm text-cream/75">
             Your organiser hasn&apos;t run the draw yet. Head back to the waiting room to
@@ -196,7 +198,9 @@ export function RevealPage({
           {/* Decorative stacked gifts nestled behind the flip card */}
           <GiftStack className="pointer-events-none absolute -bottom-10 -left-6 z-0 h-36 w-40 opacity-35 sm:-left-12 sm:h-48 sm:w-52 sm:opacity-45" />
           <GiftStack className="pointer-events-none absolute -bottom-10 -right-6 z-0 hidden h-36 w-40 -scale-x-100 opacity-30 sm:-right-12 sm:block sm:h-44 sm:w-48 sm:opacity-40" />
-          <div className="relative z-10">
+          <div className="relative z-10 mx-auto max-w-lg">
+            {/* Small Santa "thatha" peeking playfully from the top-right corner */}
+            <PeekingSanta className="pointer-events-none absolute -top-11 right-5 z-20 h-16 w-20 drop-shadow-md sm:-top-12 sm:right-7 sm:h-[72px] sm:w-[88px]" />
             <GiftCardFlip
               groupName={state.group.name}
               budgetInr={state.group.budgetInr}
@@ -213,8 +217,9 @@ export function RevealPage({
       {state.status === 'ACTIVE' && (
         <form
           onSubmit={handleSaveWishlist}
-          className="mx-auto max-w-lg space-y-3 rounded-3xl border border-cream/12 bg-evergreen-soft/70 p-6"
+          className="card-ornament mx-auto max-w-lg space-y-3 rounded-[22px] border border-gold/25 bg-evergreen-soft/75 p-6"
         >
+          <CardRibbonCorner className="opacity-65" />
           <label
             htmlFor="reveal-wishlist"
             className="block text-xs font-semibold uppercase tracking-[0.14em] text-gold"

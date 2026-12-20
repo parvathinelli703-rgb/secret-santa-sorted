@@ -23,8 +23,8 @@ export function Button({
     lg: 'px-8 py-4 text-base',
   };
   const variants = {
-    gold: 'bg-gold text-evergreen hover:bg-gold-soft shadow-sm active:scale-[0.98]',
-    primary: 'bg-evergreen text-cream hover:bg-evergreen-soft active:scale-[0.98]',
+    gold: 'bg-gradient-to-b from-gold-soft via-gold to-[#BA923C] text-evergreen shadow-[0_6px_18px_-8px_rgba(200,162,74,0.65)] hover:-translate-y-0.5 hover:from-[#E1C67E] hover:to-gold hover:shadow-[0_10px_24px_-8px_rgba(200,162,74,0.75)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-soft focus-visible:ring-offset-2 focus-visible:ring-offset-evergreen active:translate-y-0 active:scale-[0.98]',
+    primary: 'bg-evergreen text-cream hover:bg-evergreen-soft shadow-sm active:scale-[0.98]',
     'outline-light':
       'border border-cream/30 text-cream hover:border-gold hover:text-gold bg-transparent',
     'outline-dark':
@@ -144,6 +144,26 @@ export function StarSealMark({ className = 'h-7 w-7' }: { className?: string }) 
         strokeLinejoin="round"
       />
       <circle cx="16" cy="16" r="1.75" fill="#C8A24A" />
+    </svg>
+  );
+}
+
+/**
+ * Small crisp berry & gold satin ribbon corner accent for stationery cards.
+ * Decorative only (aria-hidden).
+ */
+export function CardRibbonCorner({ className = '' }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 56 56"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      className={`pointer-events-none absolute right-0 top-0 z-20 h-14 w-14 select-none ${className}`}
+    >
+      <path d="M18 0 H33 L56 23 V38 Z" fill="#7B273A" fillOpacity="0.92" />
+      <path d="M18 0 L56 38" stroke="#C8A24A" strokeWidth="1.2" strokeOpacity="0.9" />
+      <path d="M33 0 L56 23" stroke="#C8A24A" strokeWidth="1.2" strokeOpacity="0.9" />
     </svg>
   );
 }

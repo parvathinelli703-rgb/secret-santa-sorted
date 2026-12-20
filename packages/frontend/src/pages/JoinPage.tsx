@@ -4,7 +4,7 @@ import type { JoinGroupResponse, PublicInviteResponse } from '@sss/shared';
 import { api } from '../lib/api';
 import { formatExchangeDate, formatInr, waitingUrlFor } from '../lib/format';
 import { CardPageSkeleton } from '../components/Skeleton';
-import { Badge, Button, CopyButton, ErrorBanner } from '../components/ui';
+import { Badge, Button, CardRibbonCorner, CopyButton, ErrorBanner } from '../components/ui';
 import { SantaHat, Snowman } from '../components/illustrations';
 
 export function JoinPage({
@@ -86,7 +86,8 @@ export function JoinPage({
   if (loadError || !group) {
     return (
       <div className="mx-auto max-w-lg px-5 py-16 text-center sm:py-24">
-        <div className="rounded-3xl border border-cream/15 bg-evergreen-soft/80 p-10">
+        <div className="card-ornament rounded-[22px] border border-gold/30 bg-evergreen-soft/85 p-10">
+          <Snowman className="mx-auto mb-3 h-16 w-16" />
           <h1 className="font-display text-3xl font-medium text-cream">
             Invite link unavailable
           </h1>
@@ -105,7 +106,8 @@ export function JoinPage({
     const personalUrl = waitingUrlFor(joined.token);
     return (
       <div className="mx-auto max-w-xl px-5 py-12 sm:py-20">
-        <div className="foil-frame animate-fade-up space-y-6 rounded-3xl border border-gold/45 bg-cream p-8 text-center text-evergreen shadow-editorial sm:p-10">
+        <div className="foil-frame card-ornament animate-fade-up space-y-6 border border-gold/45 bg-cream p-8 text-center text-evergreen sm:p-10">
+          <CardRibbonCorner />
           <div className="mx-auto flex flex-col items-center gap-2">
             <Snowman className="h-16 w-16" />
           </div>
@@ -148,17 +150,18 @@ export function JoinPage({
 
   return (
     <div className="mx-auto max-w-xl px-5 py-12 sm:py-20">
-      <div className="foil-frame animate-fade-up relative rounded-3xl border border-gold/40 bg-cream p-7 text-evergreen shadow-editorial sm:p-10">
+      <div className="foil-frame card-ornament animate-fade-up relative border border-gold/40 bg-cream p-7 text-evergreen sm:p-10">
+        <CardRibbonCorner />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-3 rounded-[20px] border border-gold/25"
+          className="pointer-events-none absolute inset-3 rounded-[18px] border border-gold/25"
         />
 
         <div className="relative z-10 space-y-6">
           <div className="space-y-3 text-center">
             <SantaHat className="mx-auto h-12 w-12" />
             <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-deep">
-              You&apos;re invited
+              Ho ho ho, you&apos;re invited
             </p>
             <h1 className="font-display text-3xl font-medium tracking-tight text-evergreen sm:text-4xl">
               {group.name}

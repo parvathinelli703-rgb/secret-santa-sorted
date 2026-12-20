@@ -8,7 +8,7 @@ import {
   startLocalDemoSession,
   type OrganiserSession,
 } from '../lib/auth';
-import { Button, ErrorBanner } from '../components/ui';
+import { Button, CardRibbonCorner, ErrorBanner } from '../components/ui';
 
 type Mode = 'signin' | 'signup' | 'confirm';
 
@@ -63,7 +63,8 @@ export function OrganiserAuthPanel({
 
   return (
     <div className="mx-auto max-w-md px-5 py-14 sm:py-20">
-      <div className="foil-frame rounded-3xl border border-gold/40 bg-cream p-8 text-evergreen shadow-editorial sm:p-10">
+      <div className="foil-frame card-ornament border border-gold/40 bg-cream p-8 text-evergreen sm:p-10">
+        <CardRibbonCorner />
         <div className="mb-7 space-y-2 text-center">
           <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-evergreen text-gold">
             <Lock className="h-5 w-5" aria-hidden="true" />

@@ -1,5 +1,6 @@
 import { Lock, Sparkles } from 'lucide-react';
 import { formatInr } from '../lib/format';
+import { CardRibbonCorner } from './ui';
 
 interface GiftCardFlipProps {
   groupName: string;
@@ -34,12 +35,26 @@ export function GiftCardFlip({
           onClick={onFlip}
           disabled={loading || flipped}
           aria-label={flipped ? 'Gift card revealed' : 'Tap to break the seal and reveal your match'}
-          className="flip-face foil-frame group flex w-full flex-col items-center justify-between rounded-3xl border border-gold/45 bg-cream p-8 text-center text-evergreen shadow-editorial transition-transform hover:scale-[1.01] focus-visible:ring-2 focus-visible:ring-gold disabled:cursor-default sm:p-10"
+          className="flip-face foil-frame card-ornament group flex w-full flex-col items-center justify-between border border-gold/45 bg-cream p-8 text-center text-evergreen transition-transform hover:scale-[1.01] focus-visible:ring-2 focus-visible:ring-gold disabled:cursor-default sm:p-10"
         >
+          <CardRibbonCorner />
+          {/* Satin cross-ribbon that unwraps smoothly when flipped */}
+          <div
+            aria-hidden="true"
+            className="ribbon-unwrap-band ribbon-unwrap-band-x pointer-events-none absolute inset-x-0 top-1/2 z-0 h-5 -translate-y-1/2 bg-berry/90 shadow-sm"
+          >
+            <div className="h-full w-full border-y border-gold/70" />
+          </div>
+          <div
+            aria-hidden="true"
+            className="ribbon-unwrap-band ribbon-unwrap-band-y pointer-events-none absolute inset-y-0 left-1/2 z-0 w-5 -translate-x-1/2 bg-berry/90 shadow-sm"
+          >
+            <div className="h-full w-full border-x border-gold/70" />
+          </div>
           {/* Thin inner foil frame */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-3.5 rounded-[20px] border border-gold/35"
+            className="pointer-events-none absolute inset-3.5 rounded-[18px] border border-gold/35"
           />
 
           <div className="relative z-10 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-deep">
@@ -91,11 +106,12 @@ export function GiftCardFlip({
         {/* BACK: Revealed recipient */}
         <div
           aria-live="polite"
-          className="flip-face flip-back foil-frame flex w-full flex-col justify-between rounded-3xl border border-gold/55 bg-cream p-8 text-evergreen shadow-editorial sm:p-10"
+          className="flip-face flip-back foil-frame card-ornament flex w-full flex-col justify-between border border-gold/55 bg-cream p-8 text-evergreen sm:p-10"
         >
+          <CardRibbonCorner />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-3.5 rounded-[20px] border border-gold/30"
+            className="pointer-events-none absolute inset-3.5 rounded-[18px] border border-gold/30"
           />
 
           <div className="relative z-10 flex items-center justify-between gap-3">

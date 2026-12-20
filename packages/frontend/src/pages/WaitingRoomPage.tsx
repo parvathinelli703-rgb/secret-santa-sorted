@@ -4,8 +4,8 @@ import type { ParticipantStateResponse } from '@sss/shared';
 import { api } from '../lib/api';
 import { daysUntil, formatExchangeDate, formatInr, waitingUrlFor } from '../lib/format';
 import { CardPageSkeleton } from '../components/Skeleton';
-import { Badge, Button, CopyButton, ErrorBanner } from '../components/ui';
-import { GiftStack } from '../components/illustrations';
+import { Badge, Button, CardRibbonCorner, CopyButton, ErrorBanner } from '../components/ui';
+import { GiftStack, Snowman } from '../components/illustrations';
 
 export function WaitingRoomPage({
   token,
@@ -77,7 +77,8 @@ export function WaitingRoomPage({
   if (error && !state) {
     return (
       <div className="mx-auto max-w-lg px-5 py-16 text-center">
-        <div className="rounded-3xl border border-cream/15 bg-evergreen-soft/80 p-10">
+        <div className="card-ornament rounded-[22px] border border-gold/30 bg-evergreen-soft/85 p-10">
+          <Snowman className="mx-auto mb-3 h-16 w-16" />
           <h1 className="font-display text-3xl font-medium text-cream">Link not recognised</h1>
           <p className="mt-3 text-sm text-cream/75">{error}</p>
           <Button className="mt-7" variant="outline-light" onClick={() => onNavigate('/')}>
@@ -95,7 +96,8 @@ export function WaitingRoomPage({
 
   return (
     <div className="mx-auto max-w-2xl space-y-6 px-5 py-12 sm:py-16">
-      <div className="foil-frame animate-fade-up rounded-3xl border border-gold/40 bg-cream p-7 text-evergreen shadow-editorial sm:p-10">
+      <div className="foil-frame card-ornament animate-fade-up border border-gold/40 bg-cream p-7 text-evergreen sm:p-10">
+        <CardRibbonCorner />
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Badge tone={state.group.status === 'DRAWN' ? 'berry' : 'neutral'}>
             {state.group.status === 'DRAWN' ? 'The draw is live' : 'Waiting for draw'}

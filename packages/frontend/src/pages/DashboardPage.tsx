@@ -14,7 +14,7 @@ import { api } from '../lib/api';
 import type { OrganiserSession } from '../lib/auth';
 import { formatExchangeDate, formatInr, formatShortDate, inviteUrlFor } from '../lib/format';
 import { DashboardSkeleton } from '../components/Skeleton';
-import { Badge, Button, CopyButton, ErrorBanner } from '../components/ui';
+import { Badge, Button, CardRibbonCorner, CopyButton, ErrorBanner } from '../components/ui';
 import { GiftStack } from '../components/illustrations';
 import { OrganiserAuthPanel } from './OrganiserAuthPanel';
 
@@ -246,32 +246,32 @@ export function DashboardPage({
 
           {/* Stats row */}
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-            <div className="rounded-2xl border border-cream/12 bg-evergreen-soft/80 p-5">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-cream/60">
+            <div className="rounded-[20px] border border-gold/25 bg-evergreen-soft/80 p-5 shadow-card">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-cream/65">
                 Active guests
               </p>
               <p className="mt-2 font-display text-3xl font-medium text-cream">
                 {detail.group.activeCount}
               </p>
             </div>
-            <div className="rounded-2xl border border-cream/12 bg-evergreen-soft/80 p-5">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-cream/60">
+            <div className="rounded-[20px] border border-gold/25 bg-evergreen-soft/80 p-5 shadow-card">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-cream/65">
                 Budget
               </p>
               <p className="mt-2 font-display text-3xl font-medium text-gold">
                 {formatInr(detail.group.budgetInr)}
               </p>
             </div>
-            <div className="rounded-2xl border border-cream/12 bg-evergreen-soft/80 p-5">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-cream/60">
+            <div className="rounded-[20px] border border-gold/25 bg-evergreen-soft/80 p-5 shadow-card">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-cream/65">
                 Exchange date
               </p>
               <p className="mt-2 text-base font-medium text-cream sm:text-lg">
                 {formatExchangeDate(detail.group.exchangeDate)}
               </p>
             </div>
-            <div className="rounded-2xl border border-cream/12 bg-evergreen-soft/80 p-5">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-cream/60">
+            <div className="rounded-[20px] border border-gold/25 bg-evergreen-soft/80 p-5 shadow-card">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-cream/65">
                 Invite code
               </p>
               <p className="mt-2 font-mono text-xl font-semibold tracking-wider text-cream">
@@ -283,7 +283,8 @@ export function DashboardPage({
           {/* Main grid */}
           <div className="grid gap-6 lg:grid-cols-3">
             {/* Participants */}
-            <section className="rounded-3xl border border-gold/25 bg-cream p-6 text-evergreen shadow-card sm:p-8 lg:col-span-2">
+            <section className="foil-frame card-ornament border border-gold/35 bg-cream p-6 text-evergreen sm:p-8 lg:col-span-2">
+              <CardRibbonCorner />
               <div className="mb-6 flex items-center justify-between gap-3">
                 <div>
                   <h2 className="font-display text-2xl font-medium text-evergreen">
@@ -354,7 +355,7 @@ export function DashboardPage({
 
             {/* Right column: Invite & Forbidden Pairs */}
             <div className="space-y-6">
-              <section className="rounded-3xl border border-cream/15 bg-evergreen-soft/90 p-6">
+              <section className="rounded-[22px] border border-gold/25 bg-evergreen-soft/90 p-6 shadow-card">
                 <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-gold">
                   <CalendarDays className="h-4 w-4" aria-hidden="true" />
                   <span>Invite link</span>
@@ -380,7 +381,7 @@ export function DashboardPage({
                 </div>
               </section>
 
-              <section className="rounded-3xl border border-cream/15 bg-evergreen-soft/90 p-6">
+              <section className="rounded-[22px] border border-gold/25 bg-evergreen-soft/90 p-6 shadow-card">
                 <h2 className="font-display text-xl font-medium text-cream">Forbidden pairs</h2>
                 <p className="mt-1 text-xs leading-relaxed text-cream/70">
                   Neither person in a pair can draw the other.

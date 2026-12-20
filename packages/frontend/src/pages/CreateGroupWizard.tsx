@@ -4,7 +4,7 @@ import type { GroupSummary } from '@sss/shared';
 import { api } from '../lib/api';
 import type { OrganiserSession } from '../lib/auth';
 import { defaultExchangeDate, formatExchangeDate, formatInr, inviteUrlFor } from '../lib/format';
-import { Button, CopyButton, ErrorBanner } from '../components/ui';
+import { Button, CardRibbonCorner, CopyButton, ErrorBanner } from '../components/ui';
 import { Snowman } from '../components/illustrations';
 import { OrganiserAuthPanel } from './OrganiserAuthPanel';
 
@@ -98,7 +98,8 @@ export function CreateGroupWizard({
     const inviteUrl = inviteUrlFor(created.inviteCode);
     return (
       <div className="mx-auto max-w-xl px-5 py-14 sm:py-20">
-        <div className="foil-frame animate-fade-up space-y-7 rounded-3xl border border-gold/45 bg-cream p-8 text-center text-evergreen shadow-editorial sm:p-10">
+        <div className="foil-frame card-ornament animate-fade-up space-y-7 border border-gold/45 bg-cream p-8 text-center text-evergreen sm:p-10">
+          <CardRibbonCorner />
           <Snowman className="mx-auto h-16 w-16" />
 
           <div className="space-y-2">
@@ -179,7 +180,8 @@ export function CreateGroupWizard({
         </ol>
       </div>
 
-      <div className="foil-frame animate-fade-up rounded-3xl border border-gold/40 bg-cream p-7 text-evergreen shadow-editorial sm:p-10">
+      <div className="foil-frame card-ornament animate-fade-up border border-gold/40 bg-cream p-7 text-evergreen sm:p-10">
+        <CardRibbonCorner />
         {step === 1 && (
           <div className="space-y-6">
             <div className="space-y-2">

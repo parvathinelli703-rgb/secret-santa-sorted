@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { LogOut } from 'lucide-react';
 import { SnowfallCanvas } from './SnowfallCanvas';
 import { StarSealMark } from './ui';
-import { PineTreeRow } from './illustrations';
+import { PineTreeRow, StringLights } from './illustrations';
 import type { OrganiserSession } from '../lib/auth';
 
 interface LayoutProps {
@@ -36,7 +36,11 @@ export function Layout({
             : 'relative z-20 border-b border-cream/10'
         }
       >
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5 sm:px-8">
+        {/* Warm festive string lights draping along the very top edge */}
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-0 overflow-hidden">
+          <StringLights />
+        </div>
+        <div className="relative z-10 mx-auto flex max-w-6xl items-center justify-between px-5 pb-4 pt-6 sm:px-8 sm:pb-5 sm:pt-7">
           <button
             type="button"
             onClick={() => onNavigate('/')}
@@ -103,7 +107,7 @@ export function Layout({
 
       <main className="relative z-10 flex-1">{children}</main>
 
-      <footer className="relative z-10 mt-6">
+      <footer className="relative z-10 mt-0">
         <PineTreeRow />
         <div className="bg-evergreen-ink">
           <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-3 px-5 py-7 text-xs text-cream/65 sm:flex-row sm:items-center sm:px-8">
