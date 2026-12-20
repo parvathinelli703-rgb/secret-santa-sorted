@@ -22,7 +22,7 @@ export function CreateGroupWizard({
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [name, setName] = useState('');
   const [budgetInr, setBudgetInr] = useState(1500);
-  const [exchangeDate, setExchangeDate] = useState(defaultExchangeDate());
+  const [exchangeDate, setExchangeDate] = useState(() => defaultExchangeDate());
 
   const [pairA, setPairA] = useState('');
   const [pairB, setPairB] = useState('');
@@ -269,6 +269,9 @@ export function CreateGroupWizard({
                   onChange={(e) => setExchangeDate(e.target.value)}
                   className="w-full rounded-xl border border-evergreen/20 bg-white/80 px-4 py-3 text-sm text-evergreen focus:border-evergreen focus:outline-none"
                 />
+                <p className="mt-1.5 text-xs text-evergreen/60">
+                  Defaults to 25 December of the current or next year.
+                </p>
               </div>
             </div>
 
