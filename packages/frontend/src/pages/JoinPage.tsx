@@ -4,7 +4,7 @@ import type { JoinGroupResponse, PublicInviteResponse } from '@sss/shared';
 import { api } from '../lib/api';
 import { formatExchangeDate, formatInr, waitingUrlFor } from '../lib/format';
 import { CardPageSkeleton } from '../components/Skeleton';
-import { Badge, Button, CardRibbonCorner, CopyButton, ErrorBanner } from '../components/ui';
+import { Badge, Button, CardRibbonCorner, ErrorBanner, SaveLinkCard } from '../components/ui';
 import { SantaHat, Snowman } from '../components/illustrations';
 
 export function JoinPage({
@@ -126,13 +126,7 @@ export function JoinPage({
             </p>
           </div>
 
-          <div className="space-y-3 rounded-2xl border border-berry/25 bg-berry-pale/70 p-5 text-left">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-berry">
-              Bookmark or copy right now
-            </p>
-            <p className="break-all font-mono text-xs text-evergreen">{personalUrl}</p>
-            <CopyButton text={personalUrl} label="Copy my private link" variant="berry" />
-          </div>
+          <SaveLinkCard url={personalUrl} tone="light" />
 
           <Button
             variant="gold"

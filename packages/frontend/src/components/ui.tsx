@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, Copy } from 'lucide-react';
+import { Check, Copy, Lock } from 'lucide-react';
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -165,6 +165,65 @@ export function CardRibbonCorner({ className = '' }: { className?: string }) {
       <path d="M18 0 L56 38" stroke="#C8A24A" strokeWidth="1.2" strokeOpacity="0.9" />
       <path d="M33 0 L56 23" stroke="#C8A24A" strokeWidth="1.2" strokeOpacity="0.9" />
     </svg>
+  );
+}
+
+export function SaveLinkCard({
+  url,
+  tone = 'light',
+}: {
+  url: string;
+  tone?: 'light' | 'dark';
+}) {
+  if (tone === 'dark') {
+    return (
+      <section
+        aria-label="Save your personal link"
+        className="card-ornament space-y-3 rounded-[22px] border border-gold/45 bg-evergreen-soft/90 p-6 text-cream"
+      >
+        <CardRibbonCorner className="opacity-70" />
+        <div className="relative z-10 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-gold">
+          <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>Save your personal link</span>
+        </div>
+        <p className="relative z-10 break-all rounded-xl border border-cream/15 bg-evergreen-ink/70 px-3.5 py-2.5 font-mono text-xs text-cream/95">
+          {url}
+        </p>
+        <div className="relative z-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-xs leading-relaxed text-cream/80">
+            This link is your only way back. Anyone with it can see your match.
+          </p>
+          <CopyButton
+            text={url}
+            label="Copy link"
+            copiedLabel="Copied"
+            variant="gold"
+            className="shrink-0 self-start sm:self-center"
+          />
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <div className="space-y-3 rounded-[20px] border border-berry/30 bg-berry-pale/75 p-5 text-left">
+      <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-berry">
+        <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+        <span>Save your personal link</span>
+      </div>
+      <p className="break-all rounded-xl border border-berry/15 bg-white/80 px-3 py-2 font-mono text-xs text-evergreen">
+        {url}
+      </p>
+      <p className="text-xs leading-relaxed text-evergreen/85">
+        This link is your only way back. Anyone with it can see your match.
+      </p>
+      <CopyButton
+        text={url}
+        label="Copy link"
+        copiedLabel="Copied"
+        variant="berry"
+      />
+    </div>
   );
 }
 

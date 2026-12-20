@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
   CalendarDays,
+  Check,
   Lock,
   Plus,
   RefreshCw,
+  ShieldCheck,
   Shuffle,
   Trash2,
   UserMinus,
@@ -241,6 +243,26 @@ export function DashboardPage({
               className="rounded-2xl border border-gold/45 bg-evergreen-soft px-5 py-3.5 text-sm text-cream"
             >
               {statusMessage}
+            </div>
+          )}
+
+          {detail.group.status === 'DRAWN' && (
+            <div
+              aria-label="Draw guarantees"
+              className="flex flex-wrap items-center gap-2.5"
+            >
+              <Badge tone="gold">
+                <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Single unbroken cycle</span>
+              </Badge>
+              <Badge tone="gold">
+                <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Forbidden pairs honoured</span>
+              </Badge>
+              <Badge tone="gold">
+                <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Organiser can&apos;t see matches</span>
+              </Badge>
             </div>
           )}
 

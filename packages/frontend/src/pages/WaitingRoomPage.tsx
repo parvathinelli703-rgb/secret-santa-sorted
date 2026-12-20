@@ -4,7 +4,7 @@ import type { ParticipantStateResponse } from '@sss/shared';
 import { api } from '../lib/api';
 import { daysUntil, formatExchangeDate, formatInr, waitingUrlFor } from '../lib/format';
 import { CardPageSkeleton } from '../components/Skeleton';
-import { Badge, Button, CardRibbonCorner, CopyButton, ErrorBanner } from '../components/ui';
+import { Badge, Button, CardRibbonCorner, ErrorBanner, SaveLinkCard } from '../components/ui';
 import { GiftStack, Snowman } from '../components/illustrations';
 
 export function WaitingRoomPage({
@@ -201,13 +201,8 @@ export function WaitingRoomPage({
         )}
       </div>
 
-      {/* Private link reminder */}
-      <div className="flex flex-col items-start justify-between gap-3 rounded-2xl border border-cream/15 bg-evergreen-soft/75 px-5 py-4 sm:flex-row sm:items-center">
-        <p className="text-xs text-cream/75">
-          Keep your personal link safe — we never store it in plain text.
-        </p>
-        <CopyButton text={personalUrl} label="Copy my link" variant="outline-light" />
-      </div>
+      {/* Prominent personal link card */}
+      <SaveLinkCard url={personalUrl} tone="dark" />
     </div>
   );
 }
